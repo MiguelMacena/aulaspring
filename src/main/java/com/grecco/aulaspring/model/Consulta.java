@@ -1,5 +1,6 @@
 package com.grecco.aulaspring.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
