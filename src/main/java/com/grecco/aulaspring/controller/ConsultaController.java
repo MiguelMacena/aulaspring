@@ -32,7 +32,7 @@ public class ConsultaController {
         return consultaService.buscarPorId(id);
     }
 
-    @GetMapping("/{id}")
+    @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id) {
         consultaService.deletar(id);
     }
