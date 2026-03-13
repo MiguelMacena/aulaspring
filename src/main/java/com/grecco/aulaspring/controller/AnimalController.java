@@ -1,5 +1,7 @@
 package com.grecco.aulaspring.controller;
 
+import com.grecco.aulaspring.dto.AnimalRequestDTO;
+import com.grecco.aulaspring.dto.AnimalResponseDTO;
 import com.grecco.aulaspring.model.Animal;
 import com.grecco.aulaspring.service.AnimalService;
 import org.springframework.web.bind.annotation.*;
@@ -17,17 +19,17 @@ public class AnimalController {
     }
 
     @PostMapping
-    public void salvarAnimal(@RequestBody Animal animal) {
-        animalService.save(animal);
+    public AnimalResponseDTO salvarAnimal(@RequestBody AnimalRequestDTO dto){
+        return  animalService.save(dto);
     }
 
     @GetMapping
-    public List<Animal> buscarTodosAnimais() {
+    public List<AnimalResponseDTO> buscarTodosAnimais() {
         return animalService.buscarTodos();
     }
 
     @GetMapping("/{id}")
-    public Animal buscarPorId(@PathVariable Long id) {
+    public AnimalResponseDTO buscarPorId(@PathVariable Long id) {
         return  animalService.buscarPorId(id);
     }
 
@@ -37,8 +39,8 @@ public class AnimalController {
     }
 
     @PutMapping("/{id}")
-    public  Animal atualizarAnimal(@PathVariable Long id, @RequestBody Animal animal){
-        return animalService.atualizar(id, animal);
+    public  AnimalResponseDTO atualizarAnimal(@PathVariable Long id, @RequestBody AnimalRequestDTO dto){
+        return animalService.atualizar(id, dto);
     }
 
 }
