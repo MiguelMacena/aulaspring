@@ -5,5 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
+
+///  Responsável por inserir dados ao banco
+
 public interface AnimalRepository extends JpaRepository<Animal, Long> {
 }

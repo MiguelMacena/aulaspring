@@ -8,6 +8,8 @@ import lombok.Setter;
 @Setter
 public class AnimalRequestDTO {
 
+    /// Responsável pelo controle de dados, controla o Request feito pelo cliente
+
     private String nome;
     private Integer idade;
     private Especie especie;

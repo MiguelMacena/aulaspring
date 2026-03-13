@@ -15,6 +15,8 @@ import java.util.List;
 @Service
 public class AnimalService {
 
+    ///  Responsável pela lógica e controle de dados
+
     private final AnimalRepository animalRepository;
     private final TutorRepository tutorRepository;
     private final AnimalMapper animalMapper;
@@ -25,6 +27,12 @@ public class AnimalService {
         this.animalMapper = animalMapper;
     }
 
+
+    /// Recebe Request do cliente ->
+    /// Localiza se o id do tutor é válido ->
+    /// Constroe a entidade Animal ->
+    /// Salva Animal no repository ->
+    /// Passa entidade para ResponseDTO no Mapper e retorna resultado
 
     public AnimalResponseDTO save(AnimalRequestDTO dto){
         Tutor tutor = tutorRepository.
@@ -44,12 +52,20 @@ public class AnimalService {
     }
 
 
+    /// Recebe Request do cliente ->
+    /// Lista todos os animais através do findAll ->
+    /// Passa lista de animais para ResponseDTO no Mapper e retorna resultado
+
     public List<AnimalResponseDTO> buscarTodos() {
 
         List<Animal> animals = animalRepository.findAll();
         return animalMapper.toDTOList(animals);
     }
 
+
+    /// Recebe Request do cliente ->
+    /// Lista todos o animal pelo id passado através do findById ->
+    /// Passa animal para ResponseDTO no Mapper e retorna resultado
 
     public AnimalResponseDTO buscarPorId(Long id) {
         Animal animal =  animalRepository.findById(id).orElse(null);
@@ -58,10 +74,20 @@ public class AnimalService {
     }
 
 
+    /// Recebe Request do cliente ->
+    /// Deleta animal pelo id passado atráves do deleteById ->
+
     public void deletar(Long id){
         animalRepository.deleteById(id);
     }
 
+
+    /// Recebe Request do cliente ->
+    /// Localiza animal pelo id passado atráve do findById ->
+    /// Altera valores do animal passado pelo RequestDTO ->
+    /// Localiza id do tutor e se ele é existente ->
+    /// Altera id do tutor ->
+    /// Passa animal para ResponseDTO no Mapper e retorna resultado
 
     public  AnimalResponseDTO atualizar(Long id, AnimalRequestDTO dto){
         Animal animal = animalRepository.findById(id)
